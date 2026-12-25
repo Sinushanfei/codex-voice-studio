@@ -4,7 +4,7 @@
 
 An independent, local-first desktop companion for reading completed AI replies aloud, controlling playback, following floating captions and optionally synchronizing WLED ambient lighting.
 
-[简体中文](./README.md) · [Releases](https://github.com/Sinushanfei/codex-voice-studio/releases) · [Changelog](./CHANGELOG.md) · [MIT license](./LICENSE)
+[Website](https://voice.sinusfleen.de5.net/) · [简体中文](./README.md) · [Releases](https://github.com/Sinushanfei/codex-voice-studio/releases) · [Changelog](./CHANGELOG.md) · [MIT license](./LICENSE)
 
 ## Features
 

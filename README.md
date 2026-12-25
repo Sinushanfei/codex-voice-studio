@@ -11,7 +11,7 @@
   ![License](https://img.shields.io/badge/license-MIT-green)
   ![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Windows-lightgrey)
 
-  [English](./README.en.md) · [安装与使用](#快速开始) · [功能](#核心功能) · [安全与隐私](#安全与隐私) · [更新记录](./CHANGELOG.md)
+  [产品官网](https://voice.sinusfleen.de5.net/) · [English](./README.en.md) · [安装与使用](#快速开始) · [功能](#核心功能) · [安全与隐私](#安全与隐私) · [更新记录](./CHANGELOG.md)
 </div>
 
 ## 为什么做 Codex Voice Studio？
