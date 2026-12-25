@@ -55,7 +55,7 @@ An authorized production sender must pass the original stable message ID, exact 
 
 ## Privacy and safety
 
-- System speech is local by default; the application does not include compulsory telemetry.
+- System speech is local by default; the application does not include compulsory telemetry. The project MIT license does not grant rights to redistribute operating-system voices or publish their recordings; follow the relevant platform license (for example, [Apple software licenses](https://www.apple.com/legal/sla/)).
 - Local monitored Codex replies can be retained in the app's own history for 14 days, up to 500 entries; original session logs are untouched. Dot reply text is held for in-process playback and replay, not persisted in that history.
 - The local relay is loopback-only and rejects requests from browsers. The Dot endpoint additionally requires the local token.
 - Deliberate LAN opt-in: start with `VOICE_STUDIO_ENABLE_LAN_RELAY=1` in a trusted isolated environment only. The authenticated remote HTTP receiver is not encrypted. Protect it with a VPN or tunnel and firewall restrictions, never expose it publicly. Treat relay credentials as private.
