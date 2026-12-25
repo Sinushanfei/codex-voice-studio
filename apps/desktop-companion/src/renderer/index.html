@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Codex Voice Studio</title>
+    <meta name="color-scheme" content="light dark" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="window-chrome" aria-label="Window title bar">
+      <div class="window-chrome-brand"><span>VOICE STUDIO</span><span class="window-chrome-separator"></span><span id="window-caption">语音控制台</span></div>
+      <span class="window-chrome-status"><i></i><span id="window-local-label">LOCAL AUDIO</span></span>
+    </header>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="sidebar-surface">
+          <div class="brand">
+            <div class="brand-mark">
+              <img src="../assets/app-icon.png" alt="Codex Voice Studio logo" class="brand-logo" />
+            </div>
+            <div class="brand-copy">
+              <h1 id="brand-title">Codex Voice Studio</h1>
+              <p id="brand-subtitle" class="hero-subtitle">后台语音伴侣</p>
+            </div>
+          </div>
+
+          <section class="panel settings-panel">
+            <div class="panel-header">
+              <div>
+                <h2 id="session-title">后台设置</h2>
+              </div>
+            </div>
+
+            <div class="settings-page-tabs" role="tablist" aria-label="Settings pages">
+              <button
+                id="settings-tab-general"
+                class="settings-tab active"
+                type="button"
+                role="tab"
+                aria-selected="true"
+              >
+                常规
+              </button>
+              <button
+                id="settings-tab-lighting"
+                class="settings-tab"
+                type="button"
+                role="tab"
+                aria-selected="false"
+              >
+                灯光
+              </button>
+            </div>
+
+            <section id="settings-page-general" class="settings-page active" data-settings-page="general">
+              <div class="settings-intro"><span class="eyebrow">VOICE STUDIO / 01</span><p id="settings-hint">选择自动朗读来源</p></div>
+              <div class="toggle-stack">
+                <label class="checkbox">
+                  <input id="auto-speak" type="checkbox" checked />
+                  <span id="auto-speak-label">自动朗读最终答复</span>
+                </label>
+                <label class="checkbox"><input id="dot-auto-speak" type="checkbox" checked /><span><span id="dot-auto-speak-label">Dot 回复朗读</span><small id="dot-relay-status" class="source-status" role="status">等待本机转发</small></span></label>
+
+                <label class="checkbox">
+                  <input id="monitor-all-windows" type="checkbox" checked />
+                  <span class="checkbox-text">
+                    <span id="monitor-all-windows-label">监听全部 Codex 会话并自动朗读最新答复</span>
+                    <button id="monitor-help" class="help-badge" type="button" aria-label="Monitor help">
+                      ?
+                    </button>
+                  </span>
+                </label>
+
+              </div>
+              <label class="field">
+                <span id="speech-rate-label">语速</span>
+                <input id="speech-rate" type="range" min="0.7" max="2" step="0.05" value="1.25" />
+                <span id="speech-rate-value">1.25x</span>
+              </label>
+              <details class="settings-disclosure"><summary id="advanced-settings-label">更多设置</summary><div class="details-inner">
+
+                <label class="checkbox">
+                  <input id="launch-to-tray" type="checkbox" />
+                  <span id="launch-to-tray-label">启动后直接驻留托盘</span>
+                </label>
+
+              <label class="checkbox"><input id="subtitle-overlay" type="checkbox" checked /><span id="subtitle-overlay-label">悬浮朗读字幕</span></label>              <label class="field">
+                <span id="language-label">界面语言</span>
+                <select id="locale">
+                  <option value="zh-CN">中文</option>
+                  <option value="en-US">English</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span id="theme-label">主题</span>
+                <select id="theme">
+                  <option value="system">跟随系统</option>
+                  <option value="light">浅色</option>
+                  <option value="dark">深色</option>
+                </select>
+              </label>
+
+              <label class="field" data-retired-prompt hidden inert>
+                <span id="adapter-label">适配器</span>
+                <select id="mode">
+                  <option value="demo">本地演示</option>
+                  <option value="openai-codex">OpenAI Codex</option>
+                </select>
+              </label>
+
+                <label class="checkbox">
+                  <input id="shortcuts-enabled" type="checkbox" checked />
+                  <span id="shortcuts-enabled-label">启用全局快捷键（自定义显示、暂停/继续、停止、隐藏）</span>
+                </label>
+              <section class="shortcut-settings" aria-labelledby="shortcut-settings-title">
+                <div class="shortcut-settings-header">
+                  <h3 id="shortcut-settings-title">快捷键设置</h3>
+                  <p id="shortcut-settings-description" class="section-note">
+                    填写 Electron 快捷键格式，例如 CommandOrControl+Alt+V。
+                  </p>
+                </div>
+
+                <label class="field compact-field">
+                  <span id="shortcut-show-label">显示 / 隐藏窗口</span>
+                  <input id="shortcut-show" type="text" value="CommandOrControl+Alt+V" spellcheck="false" />
+                </label>
+
+                <label class="field compact-field">
+                  <span id="shortcut-pause-label">暂停 / 继续</span>
+                  <input id="shortcut-pause" type="text" value="CommandOrControl+Alt+P" spellcheck="false" />
+                </label>
+
+                <label class="field compact-field">
+                  <span id="shortcut-stop-label">停止朗读</span>
+                  <input id="shortcut-stop" type="text" value="CommandOrControl+Alt+S" spellcheck="false" />
+                </label>
+
+                <label class="field compact-field legacy-shortcut" hidden>
+                  <span id="shortcut-hide-label">隐藏窗口</span>
+                  <input id="shortcut-hide" type="text" value="CommandOrControl+Alt+H" spellcheck="false" />
+                </label>
+              </section>
+
+              <section class="shortcut-settings remote-relay-settings" aria-labelledby="remote-relay-title">
+                <div class="shortcut-settings-header">
+                  <h3 id="remote-relay-title">Windows 远程会话朗读</h3>
+                  <p id="remote-relay-description" class="section-note">复制一次性命令，在 Windows Codex 电脑的 PowerShell 中运行，然后重启 Codex。</p>
+                </div>
+                <label class="field compact-field">
+                  <span id="remote-relay-endpoint-label">Mac 接收地址</span>
+                  <input id="remote-relay-endpoint" type="text" readonly spellcheck="false" />
+                </label>
+                <button id="remote-relay-copy" class="secondary-button" type="button">复制 Windows 配置命令</button>
+                <p id="remote-relay-status" class="section-note" role="status"></p>
+              </section>
+
+</div></details>
+
+            </section>
+
+            <section id="settings-page-lighting" class="settings-page" data-settings-page="lighting" hidden>
+              <div class="split-header lighting-header">
+                <div>
+                  <h3 id="lighting-title">灯光控制</h3>
+                  <p id="lighting-description" class="section-note">
+                    通过 WLED 局域网地址控制待机、思考中和朗读完成这三种状态。
+                  </p>
+                </div>
+                <button id="lighting-refresh" class="ghost" type="button">刷新设备</button>
+              </div>
+
+              <label class="checkbox">
+                <input id="lighting-enabled" type="checkbox" />
+                <span id="lighting-enabled-label">启用灯光联动</span>
+              </label>
+
+              <section class="smart-live-card">
+                <div class="smart-live-head"><span class="smart-live-icon" aria-hidden="true">✦</span><strong id="smart-live-title">智能氛围</strong><button id="smart-live-badge" class="smart-live-badge" type="button" title="立即切换智能氛围">AI ↻</button></div>
+                <div id="smart-live-ramp" class="smart-live-ramp" aria-hidden="true"></div>
+                <span id="lighting-mode-status" class="source-status">等待灯光</span>
+                <small id="smart-live-detail" class="smart-live-detail">每分钟变换 · 柔和渐变</small>
+              </section>
+              <details class="lighting-global-more"><summary id="lighting-global-more-label">更多设置</summary><div class="lighting-more-inner">
+                <div class="smart-lighting-controls">
+                  <label class="checkbox"><input id="lighting-smart" type="checkbox" checked/><span id="lighting-smart-label">AI 自主灯光</span></label>
+                  <label class="checkbox"><input id="lighting-holidays" type="checkbox" checked/><span id="lighting-holidays-label">中国节日与纪念日氛围</span></label>
+                  <p id="lighting-smart-hint" class="section-note">柔和多色动态配色，独立亮度范围。</p>
+                  <div class="ai-range"><div class="ai-range-head"><span id="ai-range-label">AI 亮度范围</span><strong id="ai-range-value">8%–38%</strong></div>
+                    <label class="field"><span id="ai-min-label">最低</span><input id="lighting-smart-min" type="range" min="1" max="112" value="20" /></label>
+                    <label class="field"><span id="ai-max-label">最高</span><input id="lighting-smart-max" type="range" min="1" max="112" value="96" /></label>
+                  </div>
+                </div>
+              <label class="field">
+                <span id="lighting-endpoint-label">WLED 地址</span>
+                <input
+                  id="lighting-endpoint"
+                  type="text"
+                  value="http://wled.local"
+                  placeholder="http://wled.local"
+                />
+              </label>
+
+              <label class="field">
+                <span id="lighting-complete-hold-label">完成态停留（秒）</span>
+                <input id="lighting-complete-hold" type="number" min="1" max="60" step="0.1" value="4.2" />
+              </label>
+
+              <label class="field">
+                <span id="lighting-error-alarm-after-label">卡住超时报警（秒）</span>
+                <input id="lighting-error-alarm-after" type="number" min="1" max="86400" step="1" value="120" />
+              </label>
+
+              <label class="checkbox">
+                <input id="lighting-sleep-enabled" type="checkbox" checked />
+                <span id="lighting-sleep-enabled-label">启用闲置自动休眠</span>
+              </label>
+
+              <label class="field">
+                <span id="lighting-sleep-after-label">闲置多久后休眠（分钟）</span>
+                <input id="lighting-sleep-after" type="number" min="1" max="1440" step="1" value="60" />
+              </label>
+
+              </div></details>
+              <div class="lighting-toolbar">
+                <span id="lighting-device-status" class="status-chip subtle">未检测</span>
+              </div>
+
+              <div class="lighting-scene-section"><span id="manual-scenes-label">场景配置</span><small id="manual-scenes-hint">展开编辑</small></div><div class="lighting-scene-grid">
+                <article class="lighting-scene-card">
+                  <details class="scene-config" id="lighting-scene-idle-config"><summary class="scene-summary"><h4 id="lighting-scene-idle-title">待机状态</h4><span class="scene-summary-effect" id="lighting-scene-idle-summary-effect"></span><span class="scene-summary-ramp" id="lighting-scene-idle-summary-ramp" aria-hidden="true"></span></summary><div class="scene-config-inner"><div class="scene-preview-row"><button id="lighting-scene-idle-demo" class="ghost" type="button">演示当前设置</button></div>
+
+                  <label class="field">
+                    <span id="lighting-scene-idle-effect-label">效果</span>
+                    <select id="lighting-scene-idle-effect"></select>
+                  </label><div class="color-config">
+   <div class="color-config-head"><span id="lighting-scene-idle-color-label">颜色</span><select id="lighting-scene-idle-group" class="color-group-select" aria-label="颜色组"></select></div>
+   <div class="color-swatches" id="lighting-scene-idle-swatches"><input id="lighting-scene-idle-color" type="color" value="#163b45" /><div class="extra-colors" id="lighting-scene-idle-extra-colors"></div></div>
+   <div class="color-ramp" id="lighting-scene-idle-ramp" aria-hidden="true"></div>
+   <small class="effect-color-note" id="lighting-scene-idle-color-note"></small>
+ </div><label class="field palette-field" id="lighting-scene-idle-palette-field"><span class="palette-label">调色板</span><select id="lighting-scene-idle-palette" hidden></select></label><div class="palette-picker" id="lighting-scene-idle-palette-picker">
+ <button type="button" class="palette-trigger" id="lighting-scene-idle-palette-trigger" aria-expanded="false"><span class="palette-trigger-name"></span><span class="palette-strip" aria-hidden="true"></span><span class="palette-caret" aria-hidden="true">⌄</span></button>
+ <div class="palette-popover" id="lighting-scene-idle-palette-popover" hidden><input type="search" id="lighting-scene-idle-palette-search" placeholder="搜索调色板" aria-label="搜索调色板"/><div id="lighting-scene-idle-palette-list" class="palette-options" role="listbox"></div></div></div><details class="scene-more"><summary class="scene-more-label">更多</summary><div class="lighting-more-inner">
+ <div class="color-group-actions"><button class="ghost" id="lighting-scene-idle-add-color" type="button">＋颜色</button><button class="ghost" id="lighting-scene-idle-add-group" type="button">＋颜色组</button><button class="ghost" id="lighting-scene-idle-remove-group" type="button">删除组</button></div>
+
+
+                  <label class="field">
+                    <span id="lighting-scene-idle-brightness-label">亮度</span>
+                    <div class="lighting-range-row">
+                      <input id="lighting-scene-idle-brightness" type="range" min="0" max="255" value="36" />
+                      <span id="lighting-scene-idle-brightness-value" class="range-value">36</span>
+                    </div>
+                  </label>
+
+                  <label class="field">
+                    <span id="lighting-scene-idle-speed-label">速度</span>
+                    <div class="lighting-range-row">
+                      <input id="lighting-scene-idle-speed" type="range" min="0" max="255" value="64" />
+                      <span id="lighting-scene-idle-speed-value" class="range-value">64</span>
+                    </div>
+                  </label>
+
+                  <label class="field">
+                    <span id="lighting-scene-idle-intensity-label">强度</span>
+                    <div class="lighting-range-row">
+                      <input id="lighting-scene-idle-intensity" type="range" min="0" max="255" value="92" />
+                      <span id="lighting-scene-idle-intensity-value" class="range-value">92</span>
+                    </div>
+                  </label>
+                <div class="effect-extra-params" id="lighting-scene-idle-effect-params"></div></div></details></div></details></article>
+
+
+
+                <article class="lighting-scene-card">
+                  <details class="scene-config" id="lighting-scene-thinking-config"><summary class="scene-summary"><h4 id="lighting-scene-thinking-title">思考执行中</h4><span class="scene-summary-effect" id="lighting-scene-thinking-summary-effect"></span><span class="scene-summary-ramp" id="lighting-scene-thinking-summary-ramp" aria-hidden="true"></span></summary><div class="scene-config-inner"><div class="scene-preview-row"><button id="lighting-scene-thinking-demo" class="ghost" type="button">演示当前设置</button></div>
+
+                  <label class="field">
+                    <span id="lighting-scene-thinking-effect-label">效果</span>
+                    <select id="lighting-scene-thinking-effect"></select>
+                  </label><div class="color-config">
+   <div class="color-config-head"><span id="lighting-scene-thinking-color-label">颜色</span><select id="lighting-scene-thinking-group" class="color-group-select" aria-label="颜色组"></select></div>
+   <div class="color-swatches" id="lighting-scene-thinking-swatches"><input id="lighting-scene-thinking-color" type="color" value="#68a8ff" /><div class="extra-colors" id="lighting-scene-thinking-extra-colors"></div></div>
+   <div class="color-ramp" id="lighting-scene-thinking-ramp" aria-hidden="true"></div>
+   <small class="effect-color-note" id="lighting-scene-thinking-color-note"></small>
+ </div><label class="field palette-field" id="lighting-scene-thinking-palette-field"><span class="palette-label">调色板</span><select id="lighting-scene-thinking-palette" hidden></select></label><div class="palette-picker" id="lighting-scene-thinking-palette-picker">
+ <button type="button" class="palette-trigger" id="lighting-scene-thinking-palette-trigger" aria-expanded="false"><span class="palette-trigger-name"></span><span class="palette-strip" aria-hidden="true"></span><span class="palette-caret" aria-hidden="true">⌄</span></button>
+ <div class="palette-popover" id="lighting-scene-thinking-palette-popover" hidden><input type="search" id="lighting-scene-thinking-palette-search" placeholder="搜索调色板" aria-label="搜索调色板"/><div id="lighting-scene-thinking-palette-list" class="palette-options" role="listbox"></div></div></div><details class="scene-more"><summary class="scene-more-label">更多</summary><div class="lighting-more-inner">
+ <div class="color-group-actions"><button class="ghost" id="lighting-scene-thinking-add-color" type="button">＋颜色</button><button class="ghost" id="lighting-scene-thinking-add-group" type="button">＋颜色组</button><button class="ghost" id="lighting-scene-thinking-remove-group" type="button">删除组</button></div>
+
+
+                  <label class="field">
+                    <span id="lighting-scene-thinking-brightness-label">亮度</span>
+                    <div class="lighting-range-row">
+                      <input
+                        id="lighting-scene-thinking-brightness"
+                        type="range"
+                        min="1"
+                        max="255"
+                        value="168"
+                      />
+                      <span id="lighting-scene-thinking-brightness-value" class="range-value">168</span>
+                    </div>
+                  </label>
+
+                  <label class="field">
+                    <span id="lighting-scene-thinking-speed-label">速度</span>
+                    <div class="lighting-range-row">
+                      <input id="lighting-scene-thinking-speed" type="range" min="0" max="255" value="58" />
+                      <span id="lighting-scene-thinking-speed-value" class="range-value">58</span>
+                    </div>
+                  </label>
+
+                  <label class="field">
+                    <span id="lighting-scene-thinking-intensity-label">强度</span>
+                    <div class="lighting-range-row">
+                      <input
+                        id="lighting-scene-thinking-intensity"
+                        type="range"
+                        min="0"
+                        max="255"
+                        value="134"
+                      />
+                      <span id="lighting-scene-thinking-intensity-value" class="range-value">134</span>
+                    </div>
+                  </label>
+                <div class="effect-extra-params" id="lighting-scene-thinking-effect-params"></div></div></details></div></details></article>
+
+                <article class="lighting-scene-card">
+                  <details class="scene-config" id="lighting-scene-speaking-config"><summary class="scene-summary"><h4 id="lighting-scene-speaking-title">朗读中</h4><span class="scene-summary-effect" id="lighting-scene-speaking-summary-effect"></span><span class="scene-summary-ramp" id="lighting-scene-speaking-summary-ramp" aria-hidden="true"></span></summary><div class="scene-config-inner"><div class="scene-preview-row"><button id="lighting-scene-speaking-demo" class="ghost" type="button">演示当前设置</button></div>
+
+                  <label class="field">
+                    <span id="lighting-scene-speaking-effect-label">效果</span>
+                    <select id="lighting-scene-speaking-effect"></select>
+                  </label><div class="color-config">
+   <div class="color-config-head"><span id="lighting-scene-speaking-color-label">颜色</span><select id="lighting-scene-speaking-group" class="color-group-select" aria-label="颜色组"></select></div>
+   <div class="color-swatches" id="lighting-scene-speaking-swatches"><input id="lighting-scene-speaking-color" type="color" value="#d9b894" /><div class="extra-colors" id="lighting-scene-speaking-extra-colors"></div></div>
+   <div class="color-ramp" id="lighting-scene-speaking-ramp" aria-hidden="true"></div>
+   <small class="effect-color-note" id="lighting-scene-speaking-color-note"></small>
+ </div><label class="field palette-field" id="lighting-scene-speaking-palette-field"><span class="palette-label">调色板</span><select id="lighting-scene-speaking-palette" hidden></select></label><div class="palette-picker" id="lighting-scene-speaking-palette-picker">
+ <button type="button" class="palette-trigger" id="lighting-scene-speaking-palette-trigger" aria-expanded="false"><span class="palette-trigger-name"></span><span class="palette-strip" aria-hidden="true"></span><span class="palette-caret" aria-hidden="true">⌄</span></button>
+ <div class="palette-popover" id="lighting-scene-speaking-palette-popover" hidden><input type="search" id="lighting-scene-speaking-palette-search" placeholder="搜索调色板" aria-label="搜索调色板"/><div id="lighting-scene-speaking-palette-list" class="palette-options" role="listbox"></div></div></div><details class="scene-more"><summary class="scene-more-label">更多</summary><div class="lighting-more-inner">
+ <div class="color-group-actions"><button class="ghost" id="lighting-scene-speaking-add-color" type="button">＋颜色</button><button class="ghost" id="lighting-scene-speaking-add-group" type="button">＋颜色组</button><button class="ghost" id="lighting-scene-speaking-remove-group" type="button">删除组</button></div>
+
+
+                  <label class="field">
+                    <span id="lighting-scene-speaking-brightness-label">亮度</span>
+                    <div class="lighting-range-row">
+                      <input
+                        id="lighting-scene-speaking-brightness"
+                        type="range"
+                        min="1"
+                        max="255"
+                        value="188"
+                      />
+                      <span id="lighting-scene-speaking-brightness-value" class="range-value">188</span>
+                    </div>
+                  </label>
+
+                  <label class="field">
+                    <span id="lighting-scene-speaking-speed-label">速度</span>
+                    <div class="lighting-range-row">
+                      <input id="lighting-scene-speaking-speed" type="range" min="0" max="255" value="96" />
+                      <span id="lighting-scene-speaking-speed-value" class="range-value">96</span>
+                    </div>
+                  </label>
+
+                  <label class="field">
+                    <span id="lighting-scene-speaking-intensity-label">强度</span>
+                    <div class="lighting-range-row">
+                      <input
+                        id="lighting-scene-speaking-intensity"
+                        type="range"
+                        min="0"
+                        max="255"
+                        value="146"
+                      />
+                      <span id="lighting-scene-speaking-intensity-value" class="range-value">146</span>
+                    </div>
+                  </label>
+                <div class="effect-extra-params" id="lighting-scene-speaking-effect-params"></div></div></details></div></details></article>
+
+                <article class="lighting-scene-card">
+                  <details class="scene-config" id="lighting-scene-complete-config"><summary class="scene-summary"><h4 id="lighting-scene-complete-title">完成后</h4><span class="scene-summary-effect" id="lighting-scene-complete-summary-effect"></span><span class="scene-summary-ramp" id="lighting-scene-complete-summary-ramp" aria-hidden="true"></span></summary><div class="scene-config-inner"><div class="scene-preview-row"><button id="lighting-scene-complete-demo" class="ghost" type="button">演示当前设置</button></div>
+
+                  <label class="field">
+                    <span id="lighting-scene-complete-effect-label">效果</span>
+                    <select id="lighting-scene-complete-effect"></select>
+                  </label><div class="color-config">
+   <div class="color-config-head"><span id="lighting-scene-complete-color-label">颜色</span><select id="lighting-scene-complete-group" class="color-group-select" aria-label="颜色组"></select></div>
+   <div class="color-swatches" id="lighting-scene-complete-swatches"><input id="lighting-scene-complete-color" type="color" value="#d5b277" /><div class="extra-colors" id="lighting-scene-complete-extra-colors"></div></div>
+   <div class="color-ramp" id="lighting-scene-complete-ramp" aria-hidden="true"></div>
+   <small class="effect-color-note" id="lighting-scene-complete-color-note"></small>
+ </div><label class="field palette-field" id="lighting-scene-complete-palette-field"><span class="palette-label">调色板</span><select id="lighting-scene-complete-palette" hidden></select></label><div class="palette-picker" id="lighting-scene-complete-palette-picker">
+ <button type="button" class="palette-trigger" id="lighting-scene-complete-palette-trigger" aria-expanded="false"><span class="palette-trigger-name"></span><span class="palette-strip" aria-hidden="true"></span><span class="palette-caret" aria-hidden="true">⌄</span></button>
+ <div class="palette-popover" id="lighting-scene-complete-palette-popover" hidden><input type="search" id="lighting-scene-complete-palette-search" placeholder="搜索调色板" aria-label="搜索调色板"/><div id="lighting-scene-complete-palette-list" class="palette-options" role="listbox"></div></div></div><details class="scene-more"><summary class="scene-more-label">更多</summary><div class="lighting-more-inner">
+ <div class="color-group-actions"><button class="ghost" id="lighting-scene-complete-add-color" type="button">＋颜色</button><button class="ghost" id="lighting-scene-complete-add-group" type="button">＋颜色组</button><button class="ghost" id="lighting-scene-complete-remove-group" type="button">删除组</button></div>
+
+
+                  <label class="field">
+                    <span id="lighting-scene-complete-brightness-label">亮度</span>
+                    <div class="lighting-range-row">
+                      <input
+                        id="lighting-scene-complete-brightness"
+                        type="range"
+                        min="1"
+                        max="255"
+                        value="214"
+                      />
+                      <span id="lighting-scene-complete-brightness-value" class="range-value">214</span>
+                    </div>
+                  </label>
+
+                  <label class="field">
+                    <span id="lighting-scene-complete-speed-label">速度</span>
+                    <div class="lighting-range-row">
+                      <input id="lighting-scene-complete-speed" type="range" min="0" max="255" value="82" />
+                      <span id="lighting-scene-complete-speed-value" class="range-value">82</span>
+                    </div>
+                  </label>
+
+                  <label class="field">
+                    <span id="lighting-scene-complete-intensity-label">强度</span>
+                    <div class="lighting-range-row">
+                      <input
+                        id="lighting-scene-complete-intensity"
+                        type="range"
+                        min="0"
+                        max="255"
+                        value="164"
+                      />
+                      <span id="lighting-scene-complete-intensity-value" class="range-value">164</span>
+                    </div>
+                  </label>
+                <div class="effect-extra-params" id="lighting-scene-complete-effect-params"></div></div></details></div></details></article>
+                <article class="lighting-scene-card lighting-error-scene">
+                  <details class="scene-config" id="lighting-scene-error-config"><summary class="scene-summary"><h4 id="lighting-scene-error-title">报错 / 请重试</h4><span class="scene-summary-effect" id="lighting-scene-error-summary-effect"></span><span class="scene-summary-ramp" id="lighting-scene-error-summary-ramp" aria-hidden="true"></span></summary><div class="scene-config-inner"><div class="scene-preview-row"><button id="lighting-scene-error-demo" class="ghost" type="button">演示当前设置</button></div>
+
+                  <label class="field">
+                    <span id="lighting-scene-error-effect-label">效果</span>
+                    <select id="lighting-scene-error-effect"></select>
+                  </label><div class="color-config">
+   <div class="color-config-head"><span id="lighting-scene-error-color-label">颜色</span><select id="lighting-scene-error-group" class="color-group-select" aria-label="颜色组"></select></div>
+   <div class="color-swatches" id="lighting-scene-error-swatches"><input id="lighting-scene-error-color" type="color" value="#ff2d2d" /><div class="extra-colors" id="lighting-scene-error-extra-colors"></div></div>
+   <div class="color-ramp" id="lighting-scene-error-ramp" aria-hidden="true"></div>
+   <small class="effect-color-note" id="lighting-scene-error-color-note"></small>
+ </div><label class="field palette-field" id="lighting-scene-error-palette-field"><span class="palette-label">调色板</span><select id="lighting-scene-error-palette" hidden></select></label><div class="palette-picker" id="lighting-scene-error-palette-picker">
+ <button type="button" class="palette-trigger" id="lighting-scene-error-palette-trigger" aria-expanded="false"><span class="palette-trigger-name"></span><span class="palette-strip" aria-hidden="true"></span><span class="palette-caret" aria-hidden="true">⌄</span></button>
+ <div class="palette-popover" id="lighting-scene-error-palette-popover" hidden><input type="search" id="lighting-scene-error-palette-search" placeholder="搜索调色板" aria-label="搜索调色板"/><div id="lighting-scene-error-palette-list" class="palette-options" role="listbox"></div></div></div><details class="scene-more"><summary class="scene-more-label">更多</summary><div class="lighting-more-inner">
+ <div class="color-group-actions"><button class="ghost" id="lighting-scene-error-add-color" type="button">＋颜色</button><button class="ghost" id="lighting-scene-error-add-group" type="button">＋颜色组</button><button class="ghost" id="lighting-scene-error-remove-group" type="button">删除组</button></div>
+
+
+                  <label class="field">
+                    <span id="lighting-scene-error-brightness-label">亮度</span>
+                    <div class="lighting-range-row">
+                      <input id="lighting-scene-error-brightness" type="range" min="0" max="255" value="255" />
+                      <span id="lighting-scene-error-brightness-value" class="range-value">255</span>
+                    </div>
+                  </label>
+
+                  <label class="field">
+                    <span id="lighting-scene-error-speed-label">速度</span>
+                    <div class="lighting-range-row">
+                      <input id="lighting-scene-error-speed" type="range" min="0" max="255" value="180" />
+                      <span id="lighting-scene-error-speed-value" class="range-value">180</span>
+                    </div>
+                  </label>
+
+                  <label class="field">
+                    <span id="lighting-scene-error-intensity-label">强度</span>
+                    <div class="lighting-range-row">
+                      <input id="lighting-scene-error-intensity" type="range" min="0" max="255" value="255" />
+                      <span id="lighting-scene-error-intensity-value" class="range-value">255</span>
+                    </div>
+                  </label>
+                <div class="effect-extra-params" id="lighting-scene-error-effect-params"></div></div></details></div></details></article>
+              </div>
+            </section>
+          </section>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="app-header panel">
+
+          <div class="voice-visual"><div id="libraries-voice-ring" class="libraries-voice-ring" aria-hidden="true"></div></div>
+          <div class="app-header-copy">
+            <span class="section-kicker"><span class="live-indicator"></span> VOICE CONTROL</span>
+            <h2 id="playback-title">朗读控制</h2>
+            <p id="playback-description" class="section-note">在任意页面暂停、继续或停止当前朗读。</p>
+            <div class="lighting-sync" role="status"><span class="lighting-swatch"></span><span id="light-sync-title">读取灯光状态</span><span class="lighting-sync-divider"></span><span id="light-sync-detail">等待设备</span><span id="pixel-live-label" class="pixel-live-label"></span></div>
+          </div>
+
+          <div class="playback-dock">
+            <p id="speech-status" class="speech-status" role="status" aria-live="polite">语音状态：空闲</p>
+            <div class="playback-actions" role="group" aria-label="Playback controls">
+              <button id="speak-test" class="ghost secondary-action" type="button">测试朗读</button>
+              <button id="pause-speech" class="ghost" type="button" aria-keyshortcuts="Control+Shift+P Meta+Shift+P">
+                暂停
+              </button>
+              <div class="metal-button-wrap"><span id="libraries-metal-button" class="metal-button-effect" aria-hidden="true"></span><button id="resume-speech" class="primary" type="button" aria-keyshortcuts="Control+Shift+P Meta+Shift+P">
+                继续
+              </button></div>
+              <button id="stop-speech" class="danger-button" type="button" aria-keyshortcuts="Control+Shift+S Meta+Shift+S">
+                停止
+              </button>
+              <div id="gooey-actions" class="gooey-actions"></div>
+            </div>
+            <div id="gooey-expanded-actions" class="gooey-expanded-actions"></div>
+          </div>
+        </header>
+        <section id="current-reading-panel" class="panel current-reading-panel" hidden><div class="reading-title" id="reading-title">正在朗读</div><div id="current-reading-text" class="current-reading-text"></div></section>
+
+        <section class="hero panel">
+          <div class="hero-copy sr-only"><h2 id="hero-title">Codex Voice Studio</h2></div>
+
+          <div class="hero-metrics">
+            <article class="metric-card">
+              <span id="active-session-label" class="metric-label">当前自动朗读线程</span>
+              <strong id="active-session-value" class="metric-value">暂无</strong>
+              <p id="active-session-note" class="metric-note"></p>
+            </article>
+
+            <article class="metric-card">
+              <span id="pending-summary-label" class="metric-label">待阅队列</span>
+              <strong id="pending-summary-value" class="metric-value">0</strong>
+              <p id="pending-summary-note" class="metric-note"></p>
+            </article>
+
+            <article class="metric-card">
+              <span id="speech-summary-label" class="metric-label">后台播报</span>
+              <strong id="speech-summary-value" class="metric-value">空闲</strong>
+              <p id="speech-summary-note" class="metric-note"></p>
+            </article>
+          </div>
+        </section>
+
+        <div class="workspace-grid">          <section class="session-panel panel">
+            <div class="panel-header">
+              <div>
+                <h2 id="session-monitor-title">会话朗读</h2>
+                <p id="session-monitor-note" class="section-note">
+                  选择指定会话后，可以锁定后续自动朗读，也可以随时重读该会话的最新回复。
+                </p>
+              </div>
+              <button id="session-monitor-unpin" class="ghost" type="button">恢复自动跟随</button>
+            </div>
+
+            <div id="session-monitor-list" class="session-monitor-list"></div>
+          </section>
+
+          <section class="panel pending-panel">
+
+            <div class="split-header">
+              <div class="title-row">
+                <h2 id="pending-title">待阅</h2>
+                <button id="pending-help" class="help-badge" type="button" aria-label="Pending help">?</button>
+              </div>
+              <span id="pending-count" class="status-chip subtle">0</span>
+            </div>
+
+            <div class="button-row pending-actions">
+              <button id="play-next-pending" class="ghost">播放下一条</button>
+              <button id="clear-pending" class="ghost">清空待阅</button>
+            </div>
+
+            <div id="pending-list" class="pending-list"></div>
+          </section>
+
+        </div>
+        <details class="tools-disclosure"><summary><span id="tools-title">运行诊断</span><span class="disclosure-caption" id="tools-caption">按需展开</span></summary><div class="tools-grid">          <section class="composer panel" data-retired-prompt hidden inert>
+            <div class="panel-header">
+              <div>
+                <h2 id="prompt-title">发送提示词</h2>
+              </div>
+            </div>
+
+            <label class="field">
+              <span id="prompt-label">提示词</span>
+              <div class="prompt-voice-shell"><div id="libraries-prompt-glow" class="prompt-voice-glow" aria-hidden="true"></div><textarea
+                id="prompt"
+                placeholder="例如：请整理下一阶段里程碑，或者帮我检查测试清单。"
+                rows="5"
+              ></textarea></div>
+            </label>
+
+            <div class="button-row">
+              <button id="send" class="primary">发送提示词</button>
+              <button id="clear" class="ghost">清空记录</button>
+            </div>
+          </section>
+          <section class="panel transcript-panel" data-retired-prompt hidden inert>
+            <div class="split-header">
+              <div>
+                <h2 id="transcript-title">会话记录</h2>
+              </div>
+            </div>
+
+            <div id="transcript" class="transcript-list"></div>
+          </section>
+          <section class="panel runtime-panel">
+            <div class="split-header">
+              <div>
+                <h2 id="runtime-title">运行环境</h2>
+              </div>
+              <span id="stream-status" class="status-chip" data-retired-prompt hidden inert>空闲</span>
+            </div>
+
+            <div class="runtime-toolbar">
+              <span id="version-badge" class="version-badge">v0.1.0</span>
+              <span id="diagnostics-summary" class="diagnostics-summary">暂无诊断日志</span>
+              <button id="open-logs" class="ghost" type="button">打开日志</button>
+            </div>
+
+            <div id="runtime-status" class="status-list" data-retired-prompt hidden inert></div>
+            <p id="diagnostics-notice" role="status" class="section-note" hidden></p>
+
+            <div class="bridge-stack">
+              <article class="bridge-card" data-retired-prompt hidden inert>
+                <h3 id="bridge-title">桥接状态</h3>
+                <p id="bridge-body" class="bridge-body">当前还没有保存中的 Codex 线程。</p>
+              </article>
+
+              <article class="bridge-card">
+                <h3 id="monitor-title">监听状态</h3>
+                <p id="monitor-bridge-body" class="bridge-body">后台监听已关闭。</p>
+              </article>
+            </div>
+          </section>
+
+</div></details>
+      </main>
+    </div>
+
+    <script src="./renderer.js"></script>
+    <script src="./libraryVisuals.js"></script>
+  </body>
+</html>

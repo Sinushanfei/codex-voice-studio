@@ -1,0 +1,65 @@
+{
+  "name": "@codex-voice-studio/desktop-companion",
+  "version": "0.3.8",
+  "private": true,
+  "author": {
+    "name": "SinusFlyeen",
+    "url": "https://github.com/Sinushanfei"
+  },
+  "license": "MIT",
+  "productName": "Codex Voice Studio",
+  "description": "Cross-platform Codex voice companion desktop runtime",
+  "main": "dist/main/main.js",
+  "scripts": {
+    "build": "npm run build -w @codex-voice-studio/core && tsc -p tsconfig.json && node ./scripts/copy-renderer.mjs",
+    "dev": "npm run build && electron .",
+    "icons": "node ./scripts/generate-release-assets.mjs",
+    "release:prepare": "npm run icons && node ./scripts/prepare-release-metadata.mjs",
+    "package:dir": "npm run release:prepare && npm run build && electron-builder --config ./electron-builder.config.cjs --dir",
+    "package:win": "node ./scripts/verify-packaged-codex-runtime.mjs --preflight win32 x64 && npm run release:prepare && npm run build && electron-builder --config ./electron-builder.config.cjs --win nsis portable --x64 && node ./scripts/verify-packaged-codex-runtime.mjs win32 x64 ./release/artifacts",
+    "package:mac": "npm run release:prepare && npm run build && electron-builder --config ./electron-builder.config.cjs --mac dmg zip",
+    "package:mac:arm64": "node ./scripts/verify-packaged-codex-runtime.mjs --preflight darwin arm64 && npm run release:prepare && npm run build && electron-builder --config ./electron-builder.config.cjs --mac dmg zip --arm64 && node ./scripts/verify-packaged-codex-runtime.mjs darwin arm64 ./release/artifacts",
+    "package:mac:x64": "node ./scripts/verify-packaged-codex-runtime.mjs --preflight darwin x64 && npm run release:prepare && npm run build && electron-builder --config ./electron-builder.config.cjs --mac dmg zip --x64 && node ./scripts/verify-packaged-codex-runtime.mjs darwin x64 ./release/artifacts",
+    "relay:text": "node ./scripts/relay-text.mjs",
+    "relay:remote-log": "node ./scripts/relay-remote-log.mjs",
+    "test": "vitest run",
+    "smoke": "npm run build && cross-env VOICE_STUDIO_TEST_ISOLATION=1 VOICE_STUDIO_TEST_SPEECH_BACKEND=1 VOICE_STUDIO_RELAY_PORT=0 VOICE_STUDIO_REMOTE_LOG_PORT=0 VOICE_STUDIO_SMOKE_TEST=1 electron .",
+    "smoke:tray": "npm run build && cross-env VOICE_STUDIO_TEST_ISOLATION=1 VOICE_STUDIO_RELAY_PORT=0 VOICE_STUDIO_REMOTE_LOG_PORT=0 VOICE_STUDIO_TRAY_SMOKE_TEST=1 electron .",
+    "smoke:relay": "npm run build && cross-env VOICE_STUDIO_TEST_ISOLATION=1 VOICE_STUDIO_TEST_SPEECH_BACKEND=1 VOICE_STUDIO_RELAY_PORT=0 VOICE_STUDIO_REMOTE_LOG_PORT=0 VOICE_STUDIO_RELAY_SMOKE_TEST=1 electron .",
+    "smoke:speech": "npm run build && cross-env VOICE_STUDIO_TEST_ISOLATION=1 VOICE_STUDIO_RELAY_PORT=0 VOICE_STUDIO_REMOTE_LOG_PORT=0 VOICE_STUDIO_SPEECH_SMOKE_TEST=1 electron .",
+    "smoke:shortcuts:mac": "npm run build && cross-env VOICE_STUDIO_TEST_ISOLATION=1 VOICE_STUDIO_SHORTCUT_DELIVERY_SMOKE=1 VOICE_STUDIO_SHORTCUT_DELIVERY_TIMEOUT_MS=25000 VOICE_STUDIO_RELAY_PORT=0 VOICE_STUDIO_REMOTE_LOG_PORT=0 electron .",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "relay:dot": "node ./scripts/relay-dot.mjs"
+  },
+  "dependencies": {
+    "@codex-voice-studio/core": "0.1.0",
+    "border-beam": "1.4.1",
+    "distortion-waves": "0.1.0",
+    "liquid-gooey": "0.2.2",
+    "lunar-javascript": "1.7.9",
+    "markdown-it": "15.2.1",
+    "metal-fx": "2.0.11",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "voice-glow": "0.5.0",
+    "voice-ring": "0.2.0"
+  },
+  "devDependencies": {
+    "@electron/asar": "^3.4.1",
+    "@types/markdown-it": "14.2.0",
+    "@types/node": "^24.0.13",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "cross-env": "^10.0.0",
+    "electron": "^42.11.18",
+    "electron-builder": "^26.18.0",
+    "esbuild": "0.28.2",
+    "typescript": "^5.9.2",
+    "vitest": "^5.1.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Sinushanfei/codex-voice-studio.git"
+  },
+  "homepage": "https://github.com/Sinushanfei/codex-voice-studio"
+}

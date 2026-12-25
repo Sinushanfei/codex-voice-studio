@@ -1,0 +1,26 @@
+{
+  "name": "codex-voice-studio",
+  "version": "0.1.0",
+  "description": "Cross-platform Codex voice companion integration kit",
+  "author": {
+    "name": "SinusFlyeen",
+    "url": "https://github.com/Sinushanfei"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Codex Voice Studio",
+    "shortDescription": "Plan and operate a Codex voice companion safely.",
+    "longDescription": "Codex Voice Studio packages the repo guidance and workflows for a cross-platform Codex voice companion built on public Codex extension surfaces.",
+    "developerName": "SinusFlyeen",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Review this repo against the public Codex plugin and app-server limits.",
+      "Plan the next milestone for the macOS and Windows voice companion.",
+      "Audit whether a proposed feature depends on undocumented Codex UI hooks."
+    ]
+  }
+}

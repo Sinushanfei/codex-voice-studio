@@ -1,0 +1,34 @@
+html, body, #subtitle-root { margin:0; width:100%; height:100%; overflow:hidden; background:transparent; pointer-events:none; }
+* { box-sizing:border-box; }
+body { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; color:#f4f7fe; }
+#subtitle-root { padding:4px 20px 12px; display:flex; align-items:flex-start; justify-content:center; }
+/* Three complete 30px line boxes. Only native words select the current
+   highlight; opacity distinguishes past and upcoming text without cutting
+   the character outlines along a scrolling row. */
+.subtitle-veil { width:100%; max-width:750px; border-radius:20px; overflow:hidden; background:rgba(12,17,27,.24); border:1px solid rgba(215,231,251,.13); box-shadow:0 4px 18px rgba(0,0,0,.14); }
+.subtitle-voice { width:100%; overflow:hidden; border-radius:20px; }
+.subtitle-text { position:relative; z-index:2; text-align:center; line-height:30px; height:90px; overflow:hidden; margin:14px 24px 16px; font-size:20px; font-weight:570; letter-spacing:.2px; color:#edf4ff; text-shadow:0 1px 3px rgba(0,0,0,.92),0 0 8px rgba(0,0,0,.74); overflow-wrap:anywhere; white-space:pre-wrap; }
+/* One neutral white family; subtle luminosity and a transform-only
+   breathing motion, with the original word occupying its unchanged layout. */
+.subtitle-past { color:rgba(245,245,245,.58); }
+.subtitle-future { color:rgba(245,245,245,.72); }
+.subtitle-current, .subtitle-pulse-word { color:#f5f5f5; text-shadow:0 1px 3px rgba(0,0,0,.92),0 0 7px rgba(0,0,0,.62); }
+.subtitle-source-hidden { opacity:0; }
+.subtitle-pulse-layer { position:absolute; inset:0; pointer-events:none; }
+.subtitle-pulse-word {
+  position:absolute; display:block; white-space:pre; text-align:center;
+  transform-origin:center center; animation:subtitle-word-breathe 330ms cubic-bezier(.2,.65,.3,1) both;
+}
+@keyframes subtitle-word-breathe {
+  0% { transform:scale(1); }
+  35% { transform:scale(var(--pulse-x,1.045),1.13); }
+  100% { transform:scale(1.015,1.045); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .subtitle-pulse-word { animation:none; }
+  .subtitle-source-hidden { opacity:1; }
+  .subtitle-pulse-layer { display:none; }
+}
+/* When a complete old line leaves the viewport, softly attenuate the retained
+   top row; the current and next rows remain fully readable. */
+.subtitle-text[data-overflow-top]{mask-image:linear-gradient(to bottom,rgba(0,0,0,.38) 0px,rgba(0,0,0,.9) 26px,#000 30px)}

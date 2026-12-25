@@ -1,0 +1,25 @@
+node_modules/
+dist/
+build/
+.DS_Store
+Thumbs.db
+.env
+.env.*
+coverage/
+pnpm-lock.yaml
+
+# Local-only outputs and account / device state
+release/
+!apps/desktop-companion/assets/release/
+!apps/desktop-companion/assets/release/**
+*.log
+*.bak
+*.zip
+*.dmg
+*.exe
+.codex/
+voice-studio-settings.json
+dot-relay-token
+recent-session-replies.json
+bridge-state.json
+window-size.json

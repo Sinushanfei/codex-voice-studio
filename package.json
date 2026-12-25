@@ -1,0 +1,44 @@
+{
+  "name": "codex-voice-studio",
+  "private": true,
+  "version": "0.3.8",
+  "description": "Cross-platform Codex voice companion workspace",
+  "author": {
+    "name": "SinusFlyeen",
+    "url": "https://github.com/Sinushanfei"
+  },
+  "license": "MIT",
+  "packageManager": "npm@10.9.7",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "dev": "npm run dev -w @codex-voice-studio/desktop-companion",
+    "icons": "npm run icons -w @codex-voice-studio/desktop-companion",
+    "package:dir": "npm run package:dir -w @codex-voice-studio/desktop-companion",
+    "package:win": "npm run package:win -w @codex-voice-studio/desktop-companion",
+    "package:mac": "npm run package:mac -w @codex-voice-studio/desktop-companion",
+    "smoke": "npm run smoke -w @codex-voice-studio/desktop-companion",
+    "smoke:tray": "npm run smoke:tray -w @codex-voice-studio/desktop-companion",
+    "smoke:relay": "npm run smoke:relay -w @codex-voice-studio/desktop-companion",
+    "smoke:speech": "npm run smoke:speech -w @codex-voice-studio/desktop-companion",
+    "smoke:shortcuts:mac": "npm run smoke:shortcuts:mac -w @codex-voice-studio/desktop-companion",
+    "test": "npm run test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "plan:status": "node -e \"console.log('Roadmap: docs/roadmap.md')\"",
+    "plugin:validate": "node ./scripts/validate-plugin.mjs",
+    "repo:check": "node ./scripts/check-repo.mjs",
+    "relay:dot": "npm run relay:dot -w @codex-voice-studio/desktop-companion",
+    "electron:install": "node ./node_modules/electron/install.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Sinushanfei/codex-voice-studio.git"
+  },
+  "homepage": "https://github.com/Sinushanfei/codex-voice-studio"
+}
