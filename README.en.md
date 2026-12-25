@@ -6,6 +6,8 @@ An independent, local-first desktop companion for reading completed AI replies a
 
 [Website](https://voice.sinusfleen.de5.net/) · [简体中文](./README.md) · [Releases](https://github.com/Sinushanfei/codex-voice-studio/releases) · [Changelog](./CHANGELOG.md) · [MIT license](./LICENSE)
 
+<p align="center"><a href="https://voice.sinusfleen.de5.net/"><img src="./docs/media/product-overview.jpg" width="880" alt="Product illustration, no real user data"></a></p>
+
 ## Features
 
 - **Background reading:** Monitors local Codex session logs for completed assistant replies, with independent source switches, duplicate suppression, queueing and replay.
@@ -19,6 +21,8 @@ An independent, local-first desktop companion for reading completed AI replies a
 This is a separate companion, not an official OpenAI product, native Codex UI extension or replacement chat composer. Microphone capture, speech recognition, push-to-talk and voice activity detection are not implemented.
 
 ## Run it
+
+The current [v0.3.8 release](https://github.com/Sinushanfei/codex-voice-studio/releases/tag/v0.3.8) is source-only; no prebuilt macOS installer is published. Build from source using the instructions below.
 
 Version 0.3.8 has been verified on macOS. Windows implementation and packaging targets are included, but the public build has not been end-to-end tested on Windows.
 

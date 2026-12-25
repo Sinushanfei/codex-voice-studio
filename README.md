@@ -9,10 +9,13 @@
 
   ![Version](https://img.shields.io/badge/version-0.3.8-536dfe)
   ![License](https://img.shields.io/badge/license-MIT-green)
-  ![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Windows-lightgrey)
+  ![Platform](https://img.shields.io/badge/platform-macOS%20verified%20%7C%20Windows%20implementation-lightgrey)
 
   [产品官网](https://voice.sinusfleen.de5.net/) · [English](./README.en.md) · [安装与使用](#快速开始) · [功能](#核心功能) · [安全与隐私](#安全与隐私) · [更新记录](./CHANGELOG.md)
 </div>
+
+<p align="center"><a href="https://voice.sinusfleen.de5.net/"><img src="./docs/media/product-overview.jpg" width="880" alt="Voice Studio 产品界面示意，不含实际用户数据"></a></p>
+
 
 ## 为什么做 Codex Voice Studio？
 
@@ -56,7 +59,7 @@ npm run dev
 
 ### 下载和打包
 
-查看 [GitHub Releases](https://github.com/Sinushanfei/codex-voice-studio/releases) 获取已经发布的构建或源码；仅将实际发布的构建视为可下载版本。
+当前 [v0.3.8 Release](https://github.com/Sinushanfei/codex-voice-studio/releases/tag/v0.3.8) 提供源码下载。预编译 macOS 安装包尚未发布；正式分发需要完成许可核对、签名公证与安装回归。请按下方说明从源码构建。
 
 如需自行构建，使用与目标匹配的原生系统：
 
