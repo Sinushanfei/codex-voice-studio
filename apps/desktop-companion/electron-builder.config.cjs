@@ -23,6 +23,9 @@ module.exports = {
   files: ["dist/**/*", "package.json"],
   extraResources: [
     { from: "../../licenses", to: "licenses" },
+    { from: "../../node_modules/electron/dist/LICENSES.chromium.html", to: "licenses/Electron-LICENSES.chromium.html" },
+    { from: "../../node_modules/electron/dist/LICENSE", to: "licenses/Electron-runtime-LICENSE.txt" },
+    { from: "scripts", to: "scripts", filter: ["relay-*.mjs"] },
     { from: "../../THIRD_PARTY_NOTICES.md", to: "THIRD_PARTY_NOTICES.md" },
     { from: "../../LICENSE", to: "LICENSE.txt" }
   ],

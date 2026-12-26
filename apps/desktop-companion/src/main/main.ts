@@ -2923,9 +2923,13 @@ function getSmokeSpeechRequestCount(): number {
 
 function runRelayTextCli(text: string, endpoint: string): Promise<{ code: number | null; stdout: string; stderr: string }> {
   return new Promise((resolvePromise, rejectPromise) => {
-    const child = spawn("node", [resolve(app.getAppPath(), "scripts", "relay-text.mjs"), text], {
-      cwd: app.getAppPath(),
-      env: { ...process.env, VOICE_STUDIO_RELAY_URL: endpoint },
+    // An ASAR archive is not a process working directory. Packaged builds place
+    // these user-facing relay helpers in Resources/scripts and can execute them
+    // with Electron's bundled Node runtime without a separate Node installation.
+    const scriptRoot = app.isPackaged ? process.resourcesPath : app.getAppPath();
+    const child = spawn(app.isPackaged ? process.execPath : "node", [resolve(scriptRoot, "scripts", "relay-text.mjs"), text], {
+      cwd: scriptRoot,
+      env: { ...process.env, ...(app.isPackaged ? { ELECTRON_RUN_AS_NODE: "1" } : {}), VOICE_STUDIO_RELAY_URL: endpoint },
       stdio: ["ignore", "pipe", "pipe"]
     });
     let stdout = "";
