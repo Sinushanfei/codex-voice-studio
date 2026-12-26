@@ -149,7 +149,12 @@ export class SubtitleOverlay {
     if (!window || window.isDestroyed() || !this.ready) return null;
     const bounds = window.getBounds();
     const { workArea } = screen.getDisplayMatching(bounds);
-    const dom = await window.webContents.executeJavaScript(`({
+    // BrowserWindow readiness precedes React's first rendered frame. Poll the
+    // actual caption DOM only after its nodes exist; getComputedStyle(null)
+    // would otherwise abort the isolated speech smoke during startup.
+    const dom = await window.webContents.executeJavaScript(`(() => {
+      if (![".subtitle-past", ".subtitle-current", ".subtitle-future", ".subtitle-text"].every(selector => document.querySelector(selector))) return null;
+      return ({
       text: ((document.querySelector(".subtitle-past")?.textContent || "") + (document.querySelector(".subtitle-current")?.textContent || "")),
       previewLength: document.querySelector(".subtitle-future")?.textContent?.length || 0,
       currentColor: getComputedStyle(document.querySelector(".subtitle-current")).color,
@@ -164,7 +169,8 @@ export class SubtitleOverlay {
       contentScrollTop: document.querySelector(".subtitle-text")?.scrollTop ?? 0,
       contentHeight: document.querySelector(".subtitle-text")?.clientHeight ?? 0,
       contentScrollHeight: document.querySelector(".subtitle-text")?.scrollHeight ?? 0
-    })`);
+    }); })()`);
+    if (!dom) return null;
     const topGap = bounds.y - workArea.y;
     const horizontalCenterOffset = Math.abs((bounds.x + bounds.width / 2) - (workArea.x + workArea.width / 2));
     return { ...dom, topGap, horizontalCenterOffset, topCentered: topGap === 12 && horizontalCenterOffset <= 1,
