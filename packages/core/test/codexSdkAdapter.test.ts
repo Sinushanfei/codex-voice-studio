@@ -79,6 +79,30 @@ describe("official Codex SDK adapter with a fake SDK", () => {
     rmSync(stateDirectory, { recursive: true, force: true });
   });
 
+  it("packaged prompt mode explicitly supplies the user-selected CLI to the SDK", async () => {
+    const priorRequired = process.env.VOICE_STUDIO_EXTERNAL_CODEX_REQUIRED;
+    const priorBinary = process.env.OPENAI_CODEX_BINARY;
+    const binary = join(stateDirectory, "codex");
+    try {
+      process.env.VOICE_STUDIO_EXTERNAL_CODEX_REQUIRED = "1";
+      process.env.OPENAI_CODEX_BINARY = binary;
+      const constructor = vi.fn();
+      class FakeCodex {
+        constructor(options: unknown) { constructor(options); }
+        startThread() { return makeThread([{ type: "item.completed", item: { type: "agent_message", text: "Done" } }]); }
+      }
+      await runOfficialCodexTurnWithSdk(FakeCodex as never, request, "packed", () => undefined);
+      expect(constructor).toHaveBeenCalledWith({ codexPathOverride: binary });
+      delete process.env.OPENAI_CODEX_BINARY;
+      const emitted: ConversationEvent[] = [];
+      await runOfficialCodexTurnWithSdk(FakeCodex as never, request, "missing", event => emitted.push(event));
+      expect(constructor).toHaveBeenCalledTimes(1);
+      expect(emitted[0]).toMatchObject({type: "error"});
+    } finally {
+      if (priorRequired === undefined) delete process.env.VOICE_STUDIO_EXTERNAL_CODEX_REQUIRED; else process.env.VOICE_STUDIO_EXTERNAL_CODEX_REQUIRED = priorRequired;
+      if (priorBinary === undefined) delete process.env.OPENAI_CODEX_BINARY; else process.env.OPENAI_CODEX_BINARY = priorBinary;
+    }
+  });
   it("starts a thread, emits streamed events, and saves its thread id", async () => {
     const thread = makeThread([
       { type: "thread.started", thread_id: "thread-new" },

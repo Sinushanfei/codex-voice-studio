@@ -91,8 +91,8 @@ for (const { path, package: pkg } of workspacePackages) {
     for (const source of ["src/main/main.ts", "src/preload/preload.ts", "src/renderer/index.html", "src/renderer/renderer.ts"]) {
       requireFile(`${path.slice(root.length + 1)}${sep}${source}`);
     }
-    if (!pkg.scripts?.["package:win"]?.includes("verify-packaged-codex-runtime.mjs --preflight win32 x64") || !pkg.scripts?.["package:win"]?.includes("verify-packaged-codex-runtime.mjs win32 x64")) {
-      failures.push(`${pkg.name} package:win must preflight and verify the Windows x64 Codex runtime`);
+    if (!pkg.scripts?.["package:win"]?.includes("verify-packaged-codex-runtime.mjs win32 x64")) {
+      failures.push(`${pkg.name} package:win must verify exclusion of native Codex runtime payloads`);
     }
   }
   if (pkg.name === "@codex-voice-studio/core" && !pkg.scripts?.test) {

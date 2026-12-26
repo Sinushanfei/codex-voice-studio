@@ -5,8 +5,7 @@ import { fileURLToPath } from "node:url";
 import { listPackage } from "@electron/asar";
 
 const args = process.argv.slice(2);
-const isPreflight = args[0] === "--preflight";
-const [platform, arch, artifactPath] = isPreflight ? args.slice(1) : args;
+const [platform, arch, artifactPath] = args;
 
 const targets = {
   "darwin-arm64": {
@@ -42,8 +41,8 @@ const targets = {
   }
 };
 
-if (!platform || !arch || (!artifactPath && !isPreflight)) {
-  process.stderr.write("Usage: node verify-packaged-codex-runtime.mjs [--preflight] <darwin|win32> <arm64|x64> [artifact-path-or-root]\n");
+if (!platform || !arch || !artifactPath) {
+  process.stderr.write("Usage: node verify-packaged-codex-runtime.mjs <darwin|win32> <arm64|x64> [artifact-path-or-root]\n");
   process.exit(2);
 }
 
@@ -52,29 +51,6 @@ const target = targets[`${platform}-${arch}`];
 if (!target) {
   process.stderr.write(`Unsupported Codex runtime target: ${platform}-${arch}\n`);
   process.exit(2);
-}
-
-if (isPreflight) {
-  const scriptDirectory = dirname(fileURLToPath(import.meta.url));
-  const expectedExecutable = join(
-    scriptDirectory,
-    "../../../node_modules/@openai",
-    target.packageName,
-    "vendor",
-    target.triple,
-    "bin",
-    target.executable
-  );
-
-  if (!existsSync(expectedExecutable)) {
-    process.stderr.write(
-      `Missing build-target Codex executable ${expectedExecutable}. Run npm ci on ${platform}-${arch} before packaging.\n`
-    );
-    process.exit(1);
-  }
-
-  process.stdout.write(`Build dependencies contain the ${platform}-${arch} Codex executable.\n`);
-  process.exit(0);
 }
 
 const resolvedArtifactPath = resolve(artifactPath);
@@ -89,13 +65,16 @@ if (!resolvedArchivePath) {
 }
 
 const files = await listPackage(resolvedArchivePath);
-const expectedPath = `/node_modules/@openai/${target.packageName}/vendor/${target.triple}/bin/${target.executable}`;
-
-if (!files.includes(expectedPath)) {
-  process.stderr.write(
-    `Packaged app is missing its ${platform}-${arch} Codex executable: ${expectedPath}\n`
-  );
+const normalized = files.map((file) => file.replaceAll("\\", "/"));
+const unwanted = normalized.filter((file) =>
+  /\/node_modules\/@openai\/codex(?:-(?:darwin|linux|win32)-(?:arm64|x64))?(?:\/|$)/.test(file) ||
+  /\/codex-resources\//.test(file));
+if (unwanted.length) {
+  process.stderr.write("Unexpected native Codex payload: " + unwanted.slice(0, 10).join(", ") + "\n");
   process.exit(1);
 }
-
-process.stdout.write(`Packaged app contains the ${platform}-${arch} Codex executable.\n`);
+if (!normalized.some((file) => file.endsWith("/node_modules/@openai/codex-sdk/dist/index.js"))) {
+  process.stderr.write("The optional official Codex TypeScript SDK is missing.\n");
+  process.exit(1);
+}
+process.stdout.write("Slim package verified: official SDK retained, native Codex CLI and voice runtime excluded.\n");

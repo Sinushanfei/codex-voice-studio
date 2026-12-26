@@ -20,7 +20,14 @@ module.exports = {
     output: "release/artifacts",
     buildResources: "assets/release"
   },
-  files: ["dist/**/*", "package.json"],
+  // Runtime SDK remains available; native Codex platform payloads (which include
+  // separately licensed audio libraries) are never redistributed. The packaged
+  // prompt adapter uses a separately installed CLI selected by the user.
+  files: [
+    "dist/**/*", "package.json",
+    "!**/node_modules/@openai/codex/**",
+    "!**/node_modules/@openai/codex-{darwin,linux,win32}-{arm64,x64}/**"
+  ],
   extraResources: [
     { from: "../../licenses", to: "licenses" },
     { from: "../../node_modules/electron/dist/LICENSES.chromium.html", to: "licenses/Electron-LICENSES.chromium.html" },

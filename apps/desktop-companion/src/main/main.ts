@@ -30,6 +30,7 @@ import { attachWledLivePreview } from "./wledLive";
 import { WledLightingController, type LightingActionResult, normalizeLightingSettings, parseEffectDetails, type LightingSceneId } from "./wled";
 
 let pixelPreview: ReturnType<typeof attachWledLivePreview> | null = null;
+if (app.isPackaged) process.env.VOICE_STUDIO_EXTERNAL_CODEX_REQUIRED = "1";
 const conversationService = new ConversationService();
 const lightingController = new WledLightingController(() => {
   if(mainWindowRef && !mainWindowRef.isDestroyed()) publishBridgeStatus(mainWindowRef);

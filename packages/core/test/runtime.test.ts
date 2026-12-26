@@ -1,3 +1,4 @@
+import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 
 import { inspectAdapterAvailability, type RuntimeProbeDependencies } from "../src/runtime";
@@ -6,6 +7,26 @@ const windowsStoreCandidate =
   "C:/Program Files/WindowsApps/OpenAI.Codex_26.623.11225.0_x64__2p2nqsd0c76g0/app/resources/codex.exe";
 
 describe("adapter availability", () => {
+  it("does not probe a CLI or advertise prompt mode when the packaged app has no explicit binary", () => {
+    const adapters = inspectAdapterAvailability({
+      sdkInstalled: () => true, env: { VOICE_STUDIO_EXTERNAL_CODEX_REQUIRED: "1" },
+      exists: () => { throw new Error("Must not discover binaries"); }
+    });
+    expect(adapters[0]?.available).toBe(true);
+    expect(adapters[1]?.available).toBe(false);
+    expect(adapters[1]?.details).toContain("OPENAI_CODEX_BINARY");
+  });
+  it("advertises prompt mode only with SDK and an explicitly configured runnable absolute path", () => {
+    const binary = resolve("fixture-codex");
+    const env = { VOICE_STUDIO_EXTERNAL_CODEX_REQUIRED: "1", OPENAI_CODEX_BINARY: binary };
+    const runBinary = () => ({ status: 0 });
+    const exists = (path: string) => path === binary;
+    expect(inspectAdapterAvailability({ sdkInstalled: () => true, env, exists, runBinary })[1]?.available).toBe(true);
+    expect(inspectAdapterAvailability({ sdkInstalled: () => false, env, exists, runBinary })[1]?.available).toBe(false);
+    expect(inspectAdapterAvailability({ sdkInstalled: () => true, env, exists, runBinary: () => ({ status: 1 }) })[1]?.available).toBe(false);
+    expect(inspectAdapterAvailability({ sdkInstalled: () => true, env: { ...env, OPENAI_CODEX_BINARY: "codex" }, exists, runBinary })[1]?.available).toBe(false);
+  });
+
   it("always exposes demo and reports the installed official SDK without probing executables", () => {
     const adapters = inspectAdapterAvailability({
       sdkInstalled: () => true,

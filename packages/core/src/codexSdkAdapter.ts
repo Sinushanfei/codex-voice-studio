@@ -4,6 +4,7 @@ import { join } from "node:path";
 
 import type { Thread, ThreadEvent, ThreadOptions } from "@openai/codex-sdk";
 
+import { getExternalCodexBinary } from "./runtime";
 import type { ChatRequest, ConversationEvent, Locale } from "./types";
 
 type CodexSdkModule = typeof import("@openai/codex-sdk");
@@ -232,7 +233,12 @@ export async function runOfficialCodexTurnWithSdk(
   requestId: string,
   emit: (event: ConversationEvent) => void
 ): Promise<void> {
-  const codex = new Codex();
+  const binary = process.env.VOICE_STUDIO_EXTERNAL_CODEX_REQUIRED === "1" ? getExternalCodexBinary() : undefined;
+  if (process.env.VOICE_STUDIO_EXTERNAL_CODEX_REQUIRED === "1" && !binary) {
+    emit({ type: "error", requestId, message: "Install the official Codex CLI separately and set OPENAI_CODEX_BINARY to its absolute executable path." });
+    return;
+  }
+  const codex = binary ? new Codex({ codexPathOverride: binary }) : new Codex();
   const savedThreadId = getSavedThreadId();
 
   appendStatus(emit, requestId, startStatus(request.locale));

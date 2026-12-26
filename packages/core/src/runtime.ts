@@ -1,6 +1,6 @@
 import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
-import { basename, join } from "node:path";
+import { basename, isAbsolute, join } from "node:path";
 
 import type { AdapterAvailability } from "./types";
 
@@ -33,6 +33,13 @@ export interface RuntimeProbeDependencies {
     options: { encoding: "utf8"; timeout: number; windowsHide: boolean }
   ) => ExecutableProbeResult;
   env?: NodeJS.ProcessEnv;
+}
+
+// Packaged builds never discover or execute an unexpected binary. Users must
+// explicitly choose their own separately installed official CLI executable.
+export function getExternalCodexBinary(env: NodeJS.ProcessEnv = process.env): string | undefined {
+  const binary = env.OPENAI_CODEX_BINARY?.trim();
+  return binary && isAbsolute(binary) ? binary : undefined;
 }
 
 function knownCodexCandidates(env: NodeJS.ProcessEnv): string[] {
@@ -100,6 +107,23 @@ export function inspectAdapterAvailability(dependencies: RuntimeProbeDependencie
   const exists = dependencies.exists || existsSync;
   const runBinary = dependencies.runBinary || ((path, args, options) => spawnSync(path, args, options));
   const env = dependencies.env || process.env;
+
+  if (env.VOICE_STUDIO_EXTERNAL_CODEX_REQUIRED === "1") {
+    const sdk = sdkInstalled();
+    const binary = getExternalCodexBinary(env);
+    const issue = sdk && binary ? probeExecutable(binary, exists, runBinary) : undefined;
+    const available = sdk && !!binary && issue === null;
+    return [
+      { mode: "demo", label: "Local Demo", available: true, details: "Always available for smoke testing and local UI development." },
+      {
+        mode: "openai-codex", label: "OpenAI Codex", available,
+        details: available
+          ? "The official SDK is using the separately installed Codex executable configured by OPENAI_CODEX_BINARY."
+          : !sdk ? "The official Codex TypeScript SDK is unavailable."
+          : "Optional Codex prompt mode requires a separately installed official Codex CLI. Set OPENAI_CODEX_BINARY to its absolute executable path, then restart. Reply reading and captions do not require it."
+      }
+    ];
+  }
 
   if (sdkInstalled()) {
     return [
