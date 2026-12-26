@@ -1,9 +1,11 @@
 # Changelog
 
-## 0.3.9 — desktop distribution preparation
+## 0.3.9 — desktop installers
 
 - Package the local relay CLI helpers as resources and run the isolated packaged smoke using the bundled Node runtime.
+- Fix Windows system speech blocking on synchronized standard input and remove unnecessary execution-policy arguments in the speech worker.
 - Include Electron and Chromium runtime license notices in distributable builds.
+- Distribute slim macOS and Windows packages with the SDK retained and native Codex CLI/voice runtime omitted. Optional developer prompt mode uses a separately installed user-selected CLI.
 
 ## 0.3.8 — initial public source release
 

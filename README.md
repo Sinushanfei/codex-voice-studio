@@ -7,11 +7,11 @@
 
   本地语音伴侣 · 后台答复朗读 · 实时悬浮字幕 · 可选 WLED 氛围灯
 
-  ![Version](https://img.shields.io/badge/version-0.3.8-536dfe)
+  ![Version](https://img.shields.io/badge/version-0.3.9-536dfe)
   ![License](https://img.shields.io/badge/license-MIT-green)
-  ![Platform](https://img.shields.io/badge/platform-macOS%20verified%20%7C%20Windows%20implementation-lightgrey)
+  ![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Windows-lightgrey)
 
-  [产品官网](https://voice.sinusfleen.de5.net/) · [English](./README.en.md) · [安装与使用](#快速开始) · [功能](#核心功能) · [安全与隐私](#安全与隐私) · [更新记录](./CHANGELOG.md)
+  [产品官网](https://voice.sinusfleen.de5.net/) · [English](./README.en.md) · [下载安装](#下载安装) · [安装与使用](#快速开始) · [功能](#核心功能) · [安全与隐私](#安全与隐私) · [更新记录](./CHANGELOG.md)
 </div>
 
 <p align="center"><a href="https://voice.sinusfleen.de5.net/"><img src="./docs/media/product-overview.jpg" width="880" alt="Voice Studio 产品界面示意，不含实际用户数据"></a></p>
@@ -35,11 +35,27 @@ Voice Studio 是独立运行的桌面伴侣，不是对官方 Codex 或 ChatGPT 
 | 环境灯光 | 可选连接 WLED 局域网设备，实现状态场景、自适应配色、实时 RGB 灯珠反馈与手动预览。 |
 | 跨设备 | 支持显式启用的远程最终答复转发；当前版本的网络接收默认仅监听本机，需要主动开启 LAN 模式。 |
 
+## 下载安装
+
+当前版本 **0.3.9**。下载安装包即可使用，不需要 Node.js/npm 开发环境。
+
+| 操作系统 | 下载 |
+| --- | --- |
+| macOS Apple 芯片（M 系列） | [DMG 安装镜像](https://github.com/Sinushanfei/codex-voice-studio/releases/download/v0.3.9/Codex-Voice-Studio-0.3.9-mac-arm64.dmg) |
+| macOS Intel | [DMG 安装镜像](https://github.com/Sinushanfei/codex-voice-studio/releases/download/v0.3.9/Codex-Voice-Studio-0.3.9-mac-x64.dmg) |
+| Windows 64 位 | [EXE 安装程序](https://github.com/Sinushanfei/codex-voice-studio/releases/download/v0.3.9/Codex-Voice-Studio-0.3.9-win-x64-Setup.exe) |
+
+[发布记录](https://github.com/Sinushanfei/codex-voice-studio/releases/tag/v0.3.9) · [SHA-256 校验值](https://github.com/Sinushanfei/codex-voice-studio/releases/download/v0.3.9/SHA256SUMS.txt)
+
+macOS：打开 DMG，将应用拖入 Applications（应用程序）文件夹。Windows：打开 EXE 安装程序并按步骤操作。macOS 安装包采用 Ad-hoc 签名，未获得 Apple Developer ID 签名/公证；Windows 安装包未获得可信开发者签名；请核对发布来源和 SHA-256。若系统安全防护阻止运行，请不要关闭防护，可等待签名版本或自行从源码构建。
+
+macOS 系统朗读与词级悬浮字幕、Windows x64 安装/朗读/核心转发及界面已验证。Intel 版在 Apple Silicon 的 Rosetta 环境测试。Windows 使用系统语音，macOS 原生词级悬浮字幕为平台专属功能。
+
 ## 快速开始
 
 ### 从源码运行
 
-当前开源版本为 **0.3.8**。当前版本已在 macOS 上验证；Windows 有实现及打包脚本，本次公开版本尚未在 Windows 上完成端到端实测。使用本项目之前，请查看系统要求和平台限制。
+下方依赖仅用于开发和从源码构建。
 
 - Node.js **22.12+** 与 npm。
 - macOS 构建需安装 Xcode Command Line Tools（编译系统语音字幕助手所需）。
@@ -59,7 +75,7 @@ npm run dev
 
 ### 下载和打包
 
-当前 [v0.3.8 Release](https://github.com/Sinushanfei/codex-voice-studio/releases/tag/v0.3.8) 提供源码下载。预编译 macOS 安装包尚未发布；正式分发需要完成许可核对、签名公证与安装回归。请按下方说明从源码构建。
+查看 [v0.3.9 Release](https://github.com/Sinushanfei/codex-voice-studio/releases/tag/v0.3.9) 获取安装文件及源码。安装包不捆绑官方 Codex CLI 及其原生语音运行库；如需 Codex 会话监听，请自行安装并登录官方 Codex。可选的开发者 SDK 请求功能可通过 OPENAI_CODEX_BINARY 显式指定已安装的官方 CLI 绝对路径。基础后台朗读与 Dot 转发不依赖该 SDK 配置。
 
 如需自行构建，使用与目标匹配的原生系统：
 

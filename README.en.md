@@ -20,11 +20,23 @@ An independent, local-first desktop companion for reading completed AI replies a
 
 This is a separate companion, not an official OpenAI product, native Codex UI extension or replacement chat composer. Microphone capture, speech recognition, push-to-talk and voice activity detection are not implemented.
 
-## Run it
+## Download and install
 
-The current [v0.3.8 release](https://github.com/Sinushanfei/codex-voice-studio/releases/tag/v0.3.8) is source-only; no prebuilt macOS installer is published. Build from source using the instructions below.
+Version **0.3.9** is available as a prebuilt desktop application. Node.js and npm are not required for normal use.
 
-Version 0.3.8 has been verified on macOS. Windows implementation and packaging targets are included, but the public build has not been end-to-end tested on Windows.
+| Platform | Download |
+| --- | --- |
+| macOS Apple silicon | [DMG](https://github.com/Sinushanfei/codex-voice-studio/releases/download/v0.3.9/Codex-Voice-Studio-0.3.9-mac-arm64.dmg) |
+| macOS Intel | [DMG](https://github.com/Sinushanfei/codex-voice-studio/releases/download/v0.3.9/Codex-Voice-Studio-0.3.9-mac-x64.dmg) |
+| Windows x64 | [EXE installer](https://github.com/Sinushanfei/codex-voice-studio/releases/download/v0.3.9/Codex-Voice-Studio-0.3.9-win-x64-Setup.exe) |
+
+[Release notes](https://github.com/Sinushanfei/codex-voice-studio/releases/tag/v0.3.9) · [SHA-256 checksums](https://github.com/Sinushanfei/codex-voice-studio/releases/download/v0.3.9/SHA256SUMS.txt)
+
+On macOS, open the DMG and drag the app to Applications. On Windows, run the EXE setup. The macOS packages are ad-hoc signed, not Apple Developer ID-signed or notarized; the Windows package lacks a trusted developer signature. Verify the source and checksum. If the OS blocks the app, leave security protections enabled and wait for a signed build or build from source.
+
+Native system speech and word-level floating captions were checked on macOS; Windows x64 installation, system speech, core relay paths and UI were checked. The Intel build was tested using Rosetta on Apple silicon. Windows uses system speech output; macOS native word-level floating captions are platform-specific.
+
+## Build from source
 
 Requirements: Node.js 22.12 or greater, npm, Xcode Command Line Tools for macOS builds, or native Windows x64 for Windows packages. For session monitoring, install and authenticate Codex separately.
 
@@ -39,7 +51,7 @@ npm run dev
 
 Enable the desired sources in Settings → General. The application can read and display content without a WLED device. Configure your own address before enabling optional lighting.
 
-Check Releases for assets that have actually been published. Build packages yourself with `npm run package:mac:arm64 -w @codex-voice-studio/desktop-companion`, `npm run package:mac:x64 -w @codex-voice-studio/desktop-companion`, or `npm run package:win` on native Windows x64. Community or local builds may not be developer-signed or notarized; verify sources, checksums and platform notices.
+The distributions do not bundle the native Codex CLI or its voice runtime. Install and authenticate official Codex separately for local reply monitoring. The optional developer SDK prompt adapter requires OPENAI_CODEX_BINARY to point to your separately installed official CLI executable; regular reply reading and Dot forwarding do not require that SDK setting. Build packages yourself with `npm run package:mac:arm64 -w @codex-voice-studio/desktop-companion`, `npm run package:mac:x64 -w @codex-voice-studio/desktop-companion`, or `npm run package:win` on native Windows x64. Community or local builds may not be developer-signed or notarized; verify sources, checksums and platform notices.
 
 ## Local Dot integration
 

@@ -23,7 +23,7 @@ The adapted `apps/desktop-companion/src/renderer/vendor/voice-ring-live.js` pres
 
 - [Electron](https://github.com/electron/electron) (MIT; Chromium and other native components have separate notices in the Electron runtime).
 - [React / React DOM / Scheduler](https://github.com/facebook/react) (MIT).
-- [OpenAI Codex SDK and Codex CLI](https://github.com/openai/codex) (Apache-2.0). Platform runtime packages are downloaded through npm, not committed here.
+- [OpenAI Codex SDK and Codex CLI](https://github.com/openai/codex) (Apache-2.0). The npm SDK may install platform runtime packages for development; native Codex CLI and voice-runtime packages are not included in the prebuilt desktop distributions. Optional SDK prompts can use a user-selected separately installed official CLI.
 - [markdown-it](https://github.com/markdown-it/markdown-it), linkify-it, mdurl, punycode.js and uc.micro (MIT), entities (BSD-2-Clause) and argparse (PSF-2.0).
 - [lunar-javascript](https://github.com/6tail/lunar-javascript) (MIT).
 

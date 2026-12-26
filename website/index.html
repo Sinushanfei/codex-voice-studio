@@ -32,14 +32,14 @@
   <main id="main">
     <section class="hero section-wrap">
       <div class="hero-copy">
-        <div class="eyebrow"><span class="live-dot"></span><span>本地语音伴侣</span><span class="separator"></span><span class="small-mono">v0.3.8</span></div>
+        <div class="eyebrow"><span class="live-dot"></span><span>本地语音伴侣</span><span class="separator"></span><span class="small-mono">v0.3.9</span></div>
         <h1>让 AI 的回答<br>有声，<span class="gradient-text">有光。</span></h1>
         <p class="hero-lead">不用盯着窗口等待。Codex 的回复准备好后，Voice Studio 为你朗读，以同步字幕呈现内容，并让桌面的氛围灯跟随朗读与任务状态。</p>
         <div class="hero-actions">
-          <a class="button primary" href="#start">开始使用 <span aria-hidden="true">↗</span></a>
+          <a class="button primary" href="https://github.com/Sinushanfei/codex-voice-studio/releases/tag/v0.3.9">下载应用 <span aria-hidden="true">↗</span></a>
           <a class="button secondary" href="https://github.com/Sinushanfei/codex-voice-studio" target="_blank" rel="noopener noreferrer">查看源码 <span aria-hidden="true">↗</span></a>
         </div>
-        <div class="hero-meta"><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5h12v8H4zM7 16h6M10 13v3" /></svg> macOS 实机验证</span><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 16 5v5c0 3-6 7-6 7s-6-4-6-7V5zM7 10l2 2 4-4" /></svg> 本地系统朗读</span><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 4-6 6 6 6m4-12 6 6-6 6" /></svg> MIT 源码</span></div>
+        <div class="hero-meta"><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5h12v8H4zM7 16h6M10 13v3" /></svg> macOS / Windows</span><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 16 5v5c0 3-6 7-6 7s-6-4-6-7V5zM7 10l2 2 4-4" /></svg> 本地系统朗读</span><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 4-6 6 6 6m4-12 6 6-6 6" /></svg> MIT 源码</span></div>
       </div>
       <div class="hero-visual" aria-label="Voice Studio 界面与字幕示意">
         <div class="glow" aria-hidden="true"></div>
@@ -76,19 +76,20 @@
     <section class="section-wrap start" id="start">
       <div class="section-heading"><span class="section-index">03 / QUICK START</span><h2>三步，开始你的语音工作流。</h2><p>不必部署额外服务。基础朗读使用本机系统语音。</p></div>
       <div class="start-grid">
-        <article><span class="step-number">01</span><h3>获取应用</h3><p>前往 GitHub 查看 README、源码及可用发布版本。当前 macOS 0.3.8 已完成实机验证。</p><a class="text-link" href="https://github.com/Sinushanfei/codex-voice-studio" target="_blank" rel="noopener noreferrer">前往 GitHub <span aria-hidden="true">↗</span></a></article>
+        <article><span class="step-number">01</span><h3>获取应用</h3><p>提供 macOS（Apple 芯片及 Intel）和 Windows 64 位安装文件。安装前请查看发布说明及签名提示。</p><a class="text-link" href="https://github.com/Sinushanfei/codex-voice-studio/releases/tag/v0.3.9" target="_blank" rel="noopener noreferrer">下载安装 <span aria-hidden="true">↗</span></a></article>
         <article><span class="step-number">02</span><h3>连接你的工作流</h3><p>在设置中启用会话监测，选择语音及朗读速度。Dot 使用需配置授权的消息转发。</p></article>
         <article><span class="step-number">03</span><h3>按需连接灯光</h3><p>如果使用 WLED，配置局域网设备地址并允许本地网络访问；不使用灯光时也可正常朗读。</p></article>
       </div>
-      <div class="requirements"><div><h3>开发运行本项目</h3><p>Node.js ≥ 22.12 · npm · macOS（已验证）</p></div><pre><code>npm install
+      <div class="requirements"><div><h3>开发运行本项目</h3><p>Node.js ≥ 22.12 · npm · macOS / Windows</p></div><pre><code>npm ci
+npm run electron:install
 npm run build
 npm run dev</code></pre><a href="https://github.com/Sinushanfei/codex-voice-studio#readme" rel="noopener noreferrer" target="_blank" class="button secondary">完整文档 <span aria-hidden="true">↗</span></a></div>
     </section>
     <section class="section-wrap trust">
-      <div class="trust-grid"><article><div class="trust-icon" aria-hidden="true">✓</div><h3>本地优先</h3><p>基础语音在设备上由系统语音引擎播放。网站没有账号、统计追踪或数据提交表单；Dot 转发仅在授权配置后使用。</p></article><article><div class="trust-icon" aria-hidden="true">↗</div><h3>独立开放</h3><p>项目采用 MIT 许可开放源码。Voice Studio 是独立工具，不属于 OpenAI 官方产品，不提供官方 Codex 插件市场上架承诺。</p></article><article><div class="trust-icon" aria-hidden="true">◈</div><h3>透明、可控</h3><p>WLED、自动监控及转发均按需启用；目前确认的实机环境为 macOS。其他平台的可用性以仓库说明为准。</p></article></div>
+      <div class="trust-grid"><article><div class="trust-icon" aria-hidden="true">✓</div><h3>本地优先</h3><p>基础语音在设备上由系统语音引擎播放。网站没有账号、统计追踪或数据提交表单；Dot 转发仅在授权配置后使用。</p></article><article><div class="trust-icon" aria-hidden="true">↗</div><h3>独立开放</h3><p>项目采用 MIT 许可开放源码。Voice Studio 是独立工具，不属于 OpenAI 官方产品，不提供官方 Codex 插件市场上架承诺。</p></article><article><div class="trust-icon" aria-hidden="true">◈</div><h3>透明、可控</h3><p>WLED、自动监控及转发均按需启用；macOS 支持原生词级悬浮字幕，Windows 支持系统朗读。不同平台的功能以发布说明为准。</p></article></div>
     </section>
     <section class="section-wrap final-cta"><img src="assets/mark.png" width="55" height="55" alt=""><h2>让每一次完成，都能被听见。</h2><p>欢迎探索源码、分享反馈，与我们一起改进 Voice Studio。</p><a class="button primary" href="https://github.com/Sinushanfei/codex-voice-studio" target="_blank" rel="noopener noreferrer">探索 GitHub <span aria-hidden="true">↗</span></a></section>
   </main>
-  <footer class="section-wrap footer"><div class="footer-brand"><img src="assets/mark.png" width="24" height="32" alt=""> <span>Codex Voice Studio</span></div><p>独立开源项目 · MIT License · v0.3.8</p><a href="https://github.com/Sinushanfei/codex-voice-studio" target="_blank" rel="noopener noreferrer">源码与反馈 ↗</a></footer>
+  <footer class="section-wrap footer"><div class="footer-brand"><img src="assets/mark.png" width="24" height="32" alt=""> <span>Codex Voice Studio</span></div><p>独立开源项目 · MIT License · v0.3.9</p><a href="https://github.com/Sinushanfei/codex-voice-studio" target="_blank" rel="noopener noreferrer">源码与反馈 ↗</a></footer>
 </body>
 </html>
