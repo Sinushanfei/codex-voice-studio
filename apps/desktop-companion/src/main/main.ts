@@ -24,6 +24,7 @@ import {
 } from "@codex-voice-studio/core";
 import { isTrustedDotRequest, matchesDotToken, normalizeDotReply } from "./dotRelay";
 import { SubtitleOverlay } from "./subtitleOverlay";
+import { buildWindowsSpeechScript } from "./windowsSpeech";
 import { fitWindowSize, MIN_WINDOW_SIZE, readWindowSize, writeWindowSize } from "./windowSize";
 import { diagnosticsDirectory, diagnosticsSnapshot, writeDiagnosticsLog } from "./logging";
 import { attachWledLivePreview } from "./wledLive";
@@ -643,36 +644,6 @@ function sendToRenderer(
   mainWindow.webContents.send(channel, payload);
 }
 
-function buildWindowsSpeechScript(text: string, locale: string, rate: number): string {
-  const textBase64 = Buffer.from(text, "utf8").toString("base64");
-  const windowsRate = toWindowsRate(rate);
-
-  return `
-Add-Type -AssemblyName System.Speech
-$decoded = [System.Text.Encoding]::UTF8.GetString([System.Convert]::FromBase64String('${textBase64}'))
-$locale = '${locale}'
-$speaker = New-Object System.Speech.Synthesis.SpeechSynthesizer
-$speaker.Rate = ${windowsRate}
-$voice = $speaker.GetInstalledVoices() |
-  ForEach-Object { $_.VoiceInfo } |
-  Where-Object { $_.Culture.Name -eq $locale -or $_.Culture.Name -like ($locale.Split('-')[0] + '*') } |
-  Select-Object -First 1
-if ($voice) { $speaker.SelectVoice($voice.Name) }
-$speaker.SpeakAsync($decoded)
-$inputTask = [Console]::In.ReadLineAsync()
-while ($speaker.State -ne [System.Speech.Synthesis.SynthesizerState]::Ready) {
-  if ($inputTask.IsCompleted) {
-    $command = $inputTask.GetAwaiter().GetResult()
-    if ($command -eq 'pause') { $speaker.Pause() }
-    elseif ($command -eq 'resume') { $speaker.Resume() }
-    elseif ($command -eq 'stop') { $speaker.SpeakAsyncCancelAll(); break }
-    $inputTask = [Console]::In.ReadLineAsync()
-  }
-  Start-Sleep -Milliseconds 40
-}
-$speaker.Dispose()
-`;
-}
 
 async function speakText(
   mainWindow: BrowserWindow,
@@ -741,7 +712,7 @@ async function startSpeechPlayback(
 
   if (process.platform === "win32") {
     try {
-      const script = buildWindowsSpeechScript(preparedText, locale, rate);
+      const script = buildWindowsSpeechScript(preparedText, locale, toWindowsRate(rate));
       const encoded = Buffer.from(script, "utf16le").toString("base64");
       let resolveCompletion: (() => void) | null = null;
       const completion = new Promise<void>((resolve) => {
@@ -750,7 +721,7 @@ async function startSpeechPlayback(
 
       const processRef = spawn(
         "powershell",
-        ["-NoProfile", "-ExecutionPolicy", "Bypass", "-EncodedCommand", encoded],
+        ["-NoProfile", "-EncodedCommand", encoded],
         {
           windowsHide: true,
           stdio: ["pipe", "ignore", "ignore"]
