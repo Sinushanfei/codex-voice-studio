@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.9 — desktop distribution preparation
+
+- Package the local relay CLI helpers as resources and run the isolated packaged smoke using the bundled Node runtime.
+- Include Electron and Chromium runtime license notices in distributable builds.
+
 ## 0.3.8 — initial public source release
 
 - Three-line macOS caption overlay with actual word-boundary callbacks, gentle current-word emphasis and smooth row transitions.
